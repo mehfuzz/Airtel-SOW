@@ -1,0 +1,65 @@
+{
+  "theme": "Light",
+  "archetype": "Swiss & High-Contrast",
+  "domain": "Enterprise SaaS / SCM",
+  "typography": {
+    "headings": "Cabinet Grotesk",
+    "body": "IBM Plex Sans",
+    "mono": "JetBrains Mono",
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl font-black tracking-tight leading-none",
+      "h2": "text-2xl sm:text-3xl font-bold tracking-tight",
+      "h3": "text-xl font-medium tracking-tight",
+      "body": "text-base leading-relaxed",
+      "label": "text-xs font-bold uppercase tracking-[0.2em] text-neutral-500"
+    }
+  },
+  "colors": {
+    "background": "#FFFFFF",
+    "surface": "#F9FAFB",
+    "border": "#E5E7EB",
+    "text_primary": "#0A0A0A",
+    "text_secondary": "#4B5563",
+    "primary": "#E50000",
+    "primary_hover": "#CC0000",
+    "ai_terminal_bg": "#0A0A0A",
+    "ai_terminal_text": "#FFFFFF",
+    "ai_success": "#22C55E",
+    "ai_error": "#EF4444"
+  },
+  "layout": {
+    "strategy": "Control Room Grid",
+    "spacing_scale": "Generous padding (p-8) for macro sections, tight gap (gap-4) for form fields.",
+    "border_radius": "rounded-sm",
+    "container": "max-w-[1440px] mx-auto px-6 lg:px-12 py-12",
+    "form_layout": "grid grid-cols-1 lg:grid-cols-12 gap-12. Left column (lg:col-span-8) holds the SOW sections. Right column (lg:col-span-4) holds the sticky AI Validation Terminal."
+  },
+  "surface_strategies": {
+    "form_sections": "Flat background, 1px solid border (border-neutral-200), no shadow. Internal padding of p-8.",
+    "ai_terminal": "Retro-Futurism / Terminal Look. Deep black background, 1px solid border-neutral-800. Sticky positioning. High contrast neon/white text.",
+    "inputs": "Flat, sharp borders, no soft shadows. High contrast focus rings. 1px border-neutral-300."
+  },
+  "components_instructions": {
+    "navigation": "Visible top nav, solid white background with a hard 1px bottom border. Must include Logo (text or red icon), Dashboard/Form links.",
+    "sow_form": "Chunked into: Project Details, Vendor Info, Scope, Timeline, Budget, Terms. Use Shadcn Input, Textarea, Select customized to be square (rounded-sm). Use single-column vertical layout for fields within each chunk.",
+    "ai_validation_terminal": "A dedicated block on the right. Must have an 'Initialize AI Check' CTA. Upon click, displays a running checklist (Completeness, Timeline Logic, Budget Checks) with mock delays. The final 'Submit SOW' button is hidden/disabled until AI check passes.",
+    "dashboard": "Dense bento grid of past submitted SOWs. Data-heavy rectangular cards displaying Project Name, Vendor, Status Badge, Budget, and Date. Strict adherence to layout alignment.",
+    "testing": "All interactive elements MUST include a data-testid attribute (e.g., data-testid='sow-submit-btn', data-testid='ai-validation-trigger')."
+  },
+  "motion_and_interactions": {
+    "hover_states": "Explicit color changes. Buttons: hover:bg-red-700. Rows: hover:bg-neutral-50.",
+    "ai_validation": "Sequential staggered entrance for AI checklist items using framer-motion.",
+    "focus_states": "focus:ring-2 focus:ring-red-600 focus:outline-none"
+  },
+  "media": {
+    "image_urls": [
+      {
+        "url": "https://images.unsplash.com/photo-1582762948107-a800375f377b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGFyY2hpdGVjdHVyZXxlbnwwfHx8cmVkfDE3NzY0NDAyODB8MA&ixlib=rb-4.1.0&q=85",
+        "category": "dashboard_banner",
+        "description": "Abstract red architectural textile. Use as a subtle, low-opacity (10-20%) background layer in the dashboard header to reinforce brand color without visual clutter."
+      }
+    ],
+    "icons": "Use Phosphor Icons (@phosphor-icons/react) for a precise, high-end technical feel."
+  },
+  "main_agent_instructions": "1. Build two distinct views: 'Create SOW' and 'Dashboard'. 2. Create SOW is a split-screen 12-column grid. The left side (8 cols) is the form (Project, Scope, Vendor, Timeline, Budget). 3. The right side (4 cols) is a dark 'AI Validation Terminal' that stays sticky. 4. Mock the AI validation process: checking fields, validating timeline vs budget, then enabling the main Submit button. 5. Include data-testid attributes on all interactive UI. 6. Install @phosphor-icons/react and framer-motion. 7. Do not use 'Inter' font, use Cabinet Grotesk for headings and IBM Plex Sans for body."
+}
