@@ -1,0 +1,5 @@
+--extra-index-url https://d33sy5i8bnduwe.cloudfront.net/simple/
+fastapi>=0.110.0
+supabase>=2.0.0
+pydantic>=2.6.4
+emergentintegrations==0.1.0

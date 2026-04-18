@@ -5,19 +5,9 @@ Create a SOW (Statement of Work) form for users to submit to buyers at Airtel SC
 
 ## Architecture
 - **Frontend**: React + Tailwind + Shadcn UI + Framer Motion + Phosphor Icons
-- **Backend**: FastAPI + MongoDB + emergentintegrations (Claude Sonnet 4.5)
-- **Database**: MongoDB (sow_documents collection)
+- **Backend (Emergent)**: FastAPI + MongoDB + emergentintegrations (Claude Sonnet 4.5)
+- **Backend (Vercel)**: FastAPI serverless function + Supabase (PostgreSQL)
 - **AI**: Claude Sonnet 4.5 via Emergent Universal Key
-
-## User Personas
-- **SCM Procurement Staff**: Fills SOW forms to submit to Airtel buyers
-- **Buyers**: Reviews submitted SOWs (future)
-
-## Core Requirements
-- Multi-section SOW form (Project, Vendor, Scope, Deliverables, Timeline, Budget, Terms)
-- Mandatory AI validation before submission (completeness, logical consistency, business context)
-- Dashboard to view submitted SOWs
-- Detail view for individual SOWs
 
 ## What's Been Implemented (2026-04-17)
 - [x] Full SOW form with 7 sections and dynamic deliverables
@@ -26,25 +16,26 @@ Create a SOW (Statement of Work) form for users to submit to buyers at Airtel SC
 - [x] Submit button only enabled after AI validation passes
 - [x] Dashboard listing all submitted SOWs
 - [x] SOW detail page with validation results
-- [x] Navigation between Create SOW and Dashboard
 - [x] All backend APIs: validate, submit, list, detail
+- [x] Vercel-deployable repo at /app/vercel-deploy/ with:
+  - Serverless Python backend (api/index.py)
+  - Supabase database (migration.sql provided)
+  - vercel.json, README with deployment instructions
+  - CRA build compiles successfully
+
+## Vercel Deployment Instructions
+1. Create Supabase project, run supabase/migration.sql
+2. Push vercel-deploy/ to GitHub
+3. Import in Vercel, add env vars: SUPABASE_URL, SUPABASE_KEY, EMERGENT_LLM_KEY
+4. Deploy
 
 ## Prioritized Backlog
-### P0 (Critical) - DONE
-- SOW form + AI validation + submission
-
-### P1 (Important)
+### P1
 - Authentication (JWT-based for Airtel staff)
 - PDF export of SOW
 - SOW status workflow (draft, submitted, approved, rejected)
 
-### P2 (Nice to Have)
-- Email notifications on SOW submission
-- SOW revision history/versioning
+### P2
+- Email notifications on submission
+- SOW revision history
 - Search & filter on dashboard
-- Bulk export
-
-## Next Tasks
-- Add user authentication
-- Add PDF export functionality
-- Add SOW status workflow with approval chain
